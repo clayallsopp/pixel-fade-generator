@@ -4,11 +4,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pixel Fade Out Gradient Pattern SVG Generator</title>
+    <script>
+        (function () {
+            const stored = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (stored === 'dark' || (!stored && prefersDark)) {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+    </script>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class' };
+    </script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Inter', sans-serif;
+        }
+        :root {
+            color-scheme: light;
+        }
+        html.dark {
+            color-scheme: dark;
         }
         .editor-container {
             touch-action: none;
@@ -18,38 +36,55 @@
         }
     </style>
 </head>
-<body class="bg-gray-100 text-gray-800">
+<body class="bg-gray-100 text-gray-800 dark:bg-gray-950 dark:text-gray-200 transition-colors duration-200">
 
     <div class="container mx-auto p-4 lg:p-8">
-        <header class="text-center mb-8">
-            <h1 class="text-4xl font-bold text-gray-900">Pixel Fade Out Gradient Pattern SVG Generator</h1>
-            <p class="text-lg text-gray-600 mt-2">Create custom random fade gradients/patterns and export them as SVG. Useful for 3D printing.</p>
-        </header>
+        <div class="relative mb-8">
+            <header class="text-center pr-14">
+                <h1 class="text-4xl font-bold text-gray-900 dark:text-white">Pixel Fade Out Gradient Pattern SVG Generator</h1>
+                <p class="text-lg text-gray-600 dark:text-gray-400 mt-2">Create custom random fade gradients/patterns and export them as SVG. Useful for 3D printing.</p>
+            </header>
+            <button
+                id="themeToggle"
+                type="button"
+                class="absolute top-0 right-0 inline-flex items-center justify-center w-11 h-11 rounded-lg border border-gray-300 bg-white text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700 dark:focus:ring-offset-gray-950 transition-colors"
+                aria-label="Switch to dark mode"
+                aria-pressed="false"
+            >
+                <svg id="themeIconMoon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+                <svg id="themeIconSun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path stroke-linecap="round" d="M12 3v1.5M12 19.5V21M4.22 4.22l1.06 1.06M18.72 18.72l1.06 1.06M3 12h1.5M19.5 12H21M4.22 19.78l1.06-1.06M18.72 5.28l1.06-1.06"/>
+                </svg>
+            </button>
+        </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <!-- Controls Column -->
-            <div class="lg:col-span-1 bg-white p-6 rounded-xl shadow-lg">
-                <h2 class="text-2xl font-bold mb-6 border-b pb-3">Controls</h2>
+            <div class="lg:col-span-1 bg-white dark:bg-gray-900 p-6 rounded-xl shadow-lg dark:shadow-black/40 dark:ring-1 dark:ring-white/10">
+                <h2 class="text-2xl font-bold mb-6 border-b border-gray-200 dark:border-gray-700 pb-3">Controls</h2>
                 <div class="space-y-6">
                     <!-- Grid Settings -->
                     <div>
-                        <h3 class="text-lg font-semibold mb-3 text-gray-700">Grid & Pixel</h3>
+                        <h3 class="text-lg font-semibold mb-3 text-gray-700 dark:text-gray-300">Grid & Pixel</h3>
                         <div class="grid grid-cols-2 gap-4">
                             <div>
-                                <label for="columns" class="block text-sm font-medium text-gray-600 mb-1">Columns</label>
-                                <input type="number" id="columns" value="50" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                                <label for="columns" class="block text-sm font-medium text-gray-600 dark:text-gray-400 mb-1">Columns</label>
+                                <input type="number" id="columns" value="50" class="w-full p-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
                             </div>
                             <div>
-                                <label for="rows" class="block text-sm font-medium text-gray-600 mb-1">Rows</label>
-                                <input type="number" id="rows" value="50" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                                <label for="rows" class="block text-sm font-medium text-gray-600 dark:text-gray-400 mb-1">Rows</label>
+                                <input type="number" id="rows" value="50" class="w-full p-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
                             </div>
                             <div>
-                                <label for="pixelSize" class="block text-sm font-medium text-gray-600 mb-1">Pixel Size</label>
-                                <input type="number" id="pixelSize" value="10" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                                <label for="pixelSize" class="block text-sm font-medium text-gray-600 dark:text-gray-400 mb-1">Pixel Size</label>
+                                <input type="number" id="pixelSize" value="10" class="w-full p-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
                             </div>
                             <div>
-                                <label for="gap" class="block text-sm font-medium text-gray-600 mb-1">Gap</label>
-                                <input type="number" id="gap" value="1" min="0" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                                <label for="gap" class="block text-sm font-medium text-gray-600 dark:text-gray-400 mb-1">Gap</label>
+                                <input type="number" id="gap" value="1" min="0" class="w-full p-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
                             </div>
                         </div>
                     </div>
@@ -57,19 +92,19 @@
                     <!-- Fade Settings -->
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <h3 class="text-lg font-semibold mb-1 text-gray-700">Fade Direction</h3>
-                             <label for="directionMode" class="block text-sm font-medium text-gray-600 mb-2">Mode</label>
-                            <select id="directionMode" class="w-full p-2 border border-gray-300 rounded-lg mb-2 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                            <h3 class="text-lg font-semibold mb-1 text-gray-700 dark:text-gray-300">Fade Direction</h3>
+                             <label for="directionMode" class="block text-sm font-medium text-gray-600 dark:text-gray-400 mb-2">Mode</label>
+                            <select id="directionMode" class="w-full p-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 rounded-lg mb-2 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
                                 <option value="radial">Radial</option>
                                 <option value="linear" selected>Linear</option>
                             </select>
-                            <div id="direction-editor-container" class="editor-container bg-gray-50 p-2 rounded-lg border border-gray-200 w-full h-32">
+                            <div id="direction-editor-container" class="editor-container bg-gray-50 dark:bg-gray-800 p-2 rounded-lg border border-gray-200 dark:border-gray-600 w-full h-32">
                                 <svg id="direction-editor" class="w-full h-full"></svg>
                             </div>
                         </div>
                         <div>
-                             <h3 class="text-lg font-semibold mb-3 text-gray-700">Fade Curve</h3>
-                            <div id="curve-editor-container" class="editor-container bg-gray-50 p-2 rounded-lg border border-gray-200 w-full h-40">
+                             <h3 class="text-lg font-semibold mb-3 text-gray-700 dark:text-gray-300">Fade Curve</h3>
+                            <div id="curve-editor-container" class="editor-container bg-gray-50 dark:bg-gray-800 p-2 rounded-lg border border-gray-200 dark:border-gray-600 w-full h-40">
                                 <svg id="curve-editor" class="w-full h-full"></svg>
                             </div>
                         </div>
@@ -77,26 +112,26 @@
 
                     <!-- Randomness & Style -->
                     <div>
-                        <h3 class="text-lg font-semibold mb-3 text-gray-700">Style & Randomness</h3>
+                        <h3 class="text-lg font-semibold mb-3 text-gray-700 dark:text-gray-300">Style & Randomness</h3>
                         <div>
-                            <label for="seed" class="block text-sm font-medium text-gray-600 mb-1">Random Seed</label>
-                            <input type="text" id="seed" value="hello" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                            <label for="seed" class="block text-sm font-medium text-gray-600 dark:text-gray-400 mb-1">Random Seed</label>
+                            <input type="text" id="seed" value="hello" class="w-full p-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
                         </div>
                         <div class="mt-4 space-y-2">
                             <div class="flex items-center">
-                                <input type="checkbox" id="transparentBg" class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded">
-                                <label for="transparentBg" class="ml-2 block text-sm text-gray-900">Transparent background</label>
+                                <input type="checkbox" id="transparentBg" class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 dark:border-gray-500 dark:bg-gray-800 rounded">
+                                <label for="transparentBg" class="ml-2 block text-sm text-gray-900 dark:text-gray-100">Transparent background</label>
                             </div>
                             <div class="flex items-center">
-                                <input type="checkbox" id="bwToggle" class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded">
-                                <label for="bwToggle" class="ml-2 block text-sm text-gray-900">Use Black & White only</label>
+                                <input type="checkbox" id="bwToggle" class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 dark:border-gray-500 dark:bg-gray-800 rounded">
+                                <label for="bwToggle" class="ml-2 block text-sm text-gray-900 dark:text-gray-100">Use Black & White only</label>
                             </div>
                         </div>
                     </div>
 
                     <!-- Export -->
-                    <div class="pt-4 border-t">
-                         <button id="exportBtn" class="w-full bg-indigo-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-300">
+                    <div class="pt-4 border-t border-gray-200 dark:border-gray-700">
+                         <button id="exportBtn" class="w-full bg-indigo-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-900 transition-colors duration-300">
                             Export SVG
                         </button>
                     </div>
@@ -104,9 +139,9 @@
             </div>
 
             <!-- Preview Column -->
-            <div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-lg flex flex-col items-center justify-center">
+            <div class="lg:col-span-2 bg-white dark:bg-gray-900 p-6 rounded-xl shadow-lg dark:shadow-black/40 dark:ring-1 dark:ring-white/10 flex flex-col items-center justify-center">
                  <h2 class="text-2xl font-bold mb-6 self-start">Preview</h2>
-                <div id="preview" class="w-full h-full border-2 border-dashed border-gray-300 rounded-lg overflow-auto flex items-center justify-center bg-gray-50" style="min-height: 400px;">
+                <div id="preview" class="w-full h-full border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg overflow-auto flex items-center justify-center bg-gray-50 dark:bg-zinc-200" style="min-height: 400px;">
                     <!-- SVG will be rendered here -->
                 </div>
             </div>
@@ -121,6 +156,43 @@
         const curveEditorEl = document.getElementById('curve-editor');
         const directionEditorEl = document.getElementById('direction-editor');
         const directionModeSelect = document.getElementById('directionMode');
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIconMoon = document.getElementById('themeIconMoon');
+        const themeIconSun = document.getElementById('themeIconSun');
+
+        // --- Theme ---
+        function isDarkMode() {
+            return document.documentElement.classList.contains('dark');
+        }
+
+        function editorGridStroke() {
+            return isDarkMode() ? '#4b5563' : '#e0e0e0';
+        }
+
+        function syncThemeToggle() {
+            const dark = isDarkMode();
+            themeToggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
+            themeToggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+            themeIconMoon.classList.toggle('hidden', dark);
+            themeIconSun.classList.toggle('hidden', !dark);
+        }
+
+        function applyTheme(theme, persist) {
+            document.documentElement.classList.toggle('dark', theme === 'dark');
+            if (persist) localStorage.setItem('theme', theme);
+            syncThemeToggle();
+            drawDirectionEditor();
+            drawCurveEditor();
+        }
+
+        themeToggle.addEventListener('click', () => {
+            applyTheme(isDarkMode() ? 'light' : 'dark', true);
+        });
+
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+            if (localStorage.getItem('theme')) return;
+            applyTheme(e.matches ? 'dark' : 'light', false);
+        });
 
         // --- State ---
         let curvePoints = [{x: 0, y: 1}, {x: 0.5, y: 0.5}, {x: 1, y: 0}]; 
@@ -133,9 +205,10 @@
             const width = directionEditorEl.clientWidth;
             const height = directionEditorEl.clientHeight;
             directionEditorEl.innerHTML = ''; // Clear
+            const gridStroke = editorGridStroke();
 
-            directionEditorEl.innerHTML += `<line x1="${width/2}" y1="0" x2="${width/2}" y2="${height}" stroke="#e0e0e0" stroke-width="1"/>`;
-            directionEditorEl.innerHTML += `<line x1="0" y1="${height/2}" x2="${width}" y2="${height/2}" stroke="#e0e0e0" stroke-width="1"/>`;
+            directionEditorEl.innerHTML += `<line x1="${width/2}" y1="0" x2="${width/2}" y2="${height}" stroke="${gridStroke}" stroke-width="1"/>`;
+            directionEditorEl.innerHTML += `<line x1="0" y1="${height/2}" x2="${width}" y2="${height/2}" stroke="${gridStroke}" stroke-width="1"/>`;
             
             const mode = directionModeSelect.value;
             
@@ -162,10 +235,11 @@
             const width = curveEditorEl.clientWidth;
             const height = curveEditorEl.clientHeight;
             curveEditorEl.innerHTML = '';
+            const gridStroke = editorGridStroke();
             for (let i = 1; i < 4; i++) {
                 const y = (height / 4) * i; const x = (width / 4) * i;
-                curveEditorEl.innerHTML += `<line x1="0" y1="${y}" x2="${width}" y2="${y}" stroke="#e0e0e0" stroke-width="1"/>`;
-                curveEditorEl.innerHTML += `<line x1="${x}" y1="0" x2="${x}" y2="${height}" stroke="#e0e0e0" stroke-width="1"/>`;
+                curveEditorEl.innerHTML += `<line x1="0" y1="${y}" x2="${width}" y2="${y}" stroke="${gridStroke}" stroke-width="1"/>`;
+                curveEditorEl.innerHTML += `<line x1="${x}" y1="0" x2="${x}" y2="${height}" stroke="${gridStroke}" stroke-width="1"/>`;
             }
             let pathD = `M ${curvePoints[0].x * width} ${curvePoints[0].y * height}`;
             for (let i = 1; i < curvePoints.length; i++) { pathD += ` L ${curvePoints[i].x * width} ${curvePoints[i].y * height}`; }
@@ -222,7 +296,7 @@
                         const maxPossibleDist = Math.max(
                             Math.sqrt(originX**2 + originY**2),
                             Math.sqrt((cols-1-originX)**2 + originY**2),
-                            Math.sqrt(originX**2 + (rows-1-originY)**2),
+                            Math.sqrt(originX**2 + (rows-1-originY**2),
                             Math.sqrt((cols-1-originX)**2 + (rows-1-originY)**2)
                         );
                         fadeValue = maxPossibleDist > 0 ? 1 - (dist / maxPossibleDist) : 0;
@@ -339,6 +413,7 @@
         // --- Initial Setup ---
         inputs.forEach(input => input.addEventListener('input', handleInputChange));
         exportBtn.addEventListener('click', handleExport);
+        syncThemeToggle();
         
         window.addEventListener('load', () => {
             drawDirectionEditor();
